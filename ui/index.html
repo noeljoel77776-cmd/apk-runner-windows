@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APK Runner</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="icon.png" alt=""><span>APK Runner</span></div>
+  <div class="status" id="status"><i></i><span>Checking…</span></div>
+  <div class="actions">
+    <button class="btn ghost" id="screenBtn" title="Show the whole Android screen (Play Store, settings)" hidden>
+      <svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+      Android screen</button>
+    <button class="btn ghost" id="powerBtn" hidden></button>
+    <button class="icon-btn" id="settingsBtn" title="Settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section id="accel" class="banner warn" hidden>
+    <div><b>Virtualization is off</b><p id="accelMsg"></p></div>
+    <div class="row">
+      <button class="btn primary" id="hvBtn">Turn on Windows Hypervisor Platform</button>
+      <button class="btn ghost" id="recheckBtn">Check again</button>
+    </div>
+  </section>
+
+  <section id="setup" class="setup" hidden>
+    <div class="setup-art"><img src="icon.png" alt=""></div>
+    <h1>Run Android apps on your PC</h1>
+    <p class="lead">APK Runner needs a one-time download of Android 15 with Google Play (about 2.3&nbsp;GB). After that, every APK you drop here opens in its own window, like a normal Windows program.</p>
+    <ul class="comps" id="comps"></ul>
+    <p class="disk" id="disk"></p>
+    <button class="btn primary big" id="setupBtn">Set up Android</button>
+    <div class="setup-progress" id="setupProgress" hidden>
+      <div class="bar"><i></i></div>
+      <div class="bar-text"><span class="step"></span><span class="num"></span></div>
+    </div>
+  </section>
+
+  <section id="home" hidden>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept=".apk,.xapk,.apks,.apkm" multiple hidden>
+      <svg viewBox="0 0 24 24"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+      <div><b>Drop an APK here</b> or <u>choose a file</u><small>.apk · .xapk · .apks</small></div>
+    </label>
+
+    <div class="section-head">
+      <h2>Your apps</h2>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <p>No apps yet. Drop an APK above, or open the <a href="#" id="emptyScreen">Android screen</a> to use Google Play.</p>
+    </div>
+  </section>
+</main>
+
+<div class="tasks" id="tasks"></div>
+<div class="toasts" id="toasts"></div>
+
+<div class="dropveil" id="dropveil"><div>Drop to install</div></div>
+
+<div class="menu" id="menu" hidden></div>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h3>Settings</h3>
+    <label class="field">Android memory
+      <select id="sRam"><option value="2048">2 GB</option><option value="3072">3 GB</option><option value="4096">4 GB</option><option value="6144">6 GB</option><option value="8192">8 GB</option></select>
+      <small>More memory helps heavy apps and games. Applies the next time Android starts.</small>
+    </label>
+    <label class="field">CPU cores
+      <select id="sCores"><option>2</option><option>4</option><option>6</option><option>8</option></select>
+    </label>
+    <label class="check"><input type="checkbox" id="sHd"> Sharper app windows (1080p, uses more CPU)</label>
+    <label class="check"><input type="checkbox" id="sStop"> Stop Android when all windows are closed (frees memory)</label>
+    <div class="row between">
+      <button type="button" class="btn ghost" id="logsBtn">Open logs folder</button>
+      <button type="button" class="btn danger" id="removeBtn">Remove Android…</button>
+    </div>
+    <p class="muted" id="about"></p>
+    <div class="row end">
+      <button value="cancel" class="btn ghost">Cancel</button>
+      <button value="ok" class="btn primary" id="saveSettings">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
